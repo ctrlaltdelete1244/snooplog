@@ -1,0 +1,12 @@
+build/
+.gradle/
+.kotlin/
+local.properties
+keystore.properties
+keystore/
+*.apk
+!viewer/**
+build-test-out/
+logs/
+release/
+viewer-test/shots/

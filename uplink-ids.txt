@@ -1,0 +1,8 @@
+# Uplink hosting for Snooplog (com.greywolf.snooplog), channel "stable"
+# Google Drive account: fyrefox.drew@gmail.com (created 2026-12-30 with uplink/new-app.sh "Snooplog")
+folder_name="Uplink - Snooplog"
+folder_id=1sM81gOYlPgAMjF0i7R3xZRv2UnjTyVUt
+manifest_file_id=1SWPnVB2wA_2lGq6FjgEhQz57Aih6Mefr
+manifest_url=https://drive.google.com/uc?export=download&id=1SWPnVB2wA_2lGq6FjgEhQz57Aih6Mefr
+signer_sha256=fb32e3d1aaf9e8e7b99a731e1c264bf0474b5ab1915a549cb9c3d90dfecdc48e
+# Releases

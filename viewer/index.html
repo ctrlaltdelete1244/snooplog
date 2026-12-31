@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Snooplog</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span>Snooplog</span></div>
+  <div class="top-actions" id="topActions" hidden>
+    <span class="code-chip" id="codeChip" title="Your sync code"></span>
+    <button class="ghost" id="refreshBtn" title="Refresh (R)">Refresh</button>
+    <button class="ghost" id="menuBtn" aria-haspopup="true" aria-expanded="false">More</button>
+    <div class="menu" id="menu" hidden>
+      <button id="changeCode">Use a different code</button>
+      <button id="forgetCode">Forget code on this device</button>
+      <button id="deleteAll" class="danger">Delete all cloud logs…</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="enter" id="enter" hidden>
+    <div class="enter-card">
+      <img src="icon.svg" alt="" width="64" height="64">
+      <h1>Your watch logs</h1>
+      <p>Type the sync code from Snooplog on your watch (<b>Cloud</b> screen), or scan its QR code.</p>
+      <form id="codeForm" autocomplete="off">
+        <input id="codeInput" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" aria-label="Sync code">
+        <button type="submit" class="primary">Open</button>
+      </form>
+      <p class="err" id="codeErr" role="alert"></p>
+      <p class="fine">The code is remembered on this device only. Anyone with it can read these logs; logs are deleted 30 days after their last upload.</p>
+    </div>
+  </section>
+
+  <section class="app" id="app" hidden>
+    <aside class="sessions" id="sessionsPane">
+      <div class="pane-head"><h2>Sessions</h2><span class="muted" id="sessionsCount"></span></div>
+      <div id="sessionList" class="session-list"></div>
+    </aside>
+
+    <section class="viewer" id="viewerPane">
+      <div class="empty" id="viewerEmpty"><p>Pick a session.</p></div>
+      <div class="viewer-inner" id="viewerInner" hidden>
+        <div class="vhead">
+          <button class="ghost back" id="backBtn" aria-label="Back to sessions">‹ Sessions</button>
+          <div class="vtitle"><h2 id="vTitle"></h2><div class="muted" id="vMeta"></div></div>
+        </div>
+        <div class="toolbar">
+          <div class="levels" id="levels" role="group" aria-label="Lowest level"></div>
+          <input id="tagFilter" placeholder="Tag" spellcheck="false" aria-label="Tag filter">
+          <input id="search" placeholder="Search  (/regex/)" spellcheck="false" aria-label="Search">
+          <label class="chk"><input type="checkbox" id="wrapChk"> Wrap</label>
+        </div>
+        <div class="actions">
+          <button class="primary" id="copyAll">Copy all</button>
+          <button id="copySel" disabled>Copy selected</button>
+          <button id="download">Download .txt</button>
+          <button id="clearSel" class="ghost" hidden>Clear selection</button>
+          <span class="spacer"></span>
+          <button id="deleteSession" class="ghost danger">Delete</button>
+        </div>
+        <div class="status muted" id="vStatus"></div>
+        <div class="log" id="log" tabindex="0" aria-label="Log lines"><div class="log-sizer" id="logSizer"><div class="log-rows" id="logRows"></div></div></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
