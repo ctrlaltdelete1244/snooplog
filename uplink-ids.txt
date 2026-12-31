@@ -6,3 +6,5 @@ manifest_file_id=1SWPnVB2wA_2lGq6FjgEhQz57Aih6Mefr
 manifest_url=https://drive.google.com/uc?export=download&id=1SWPnVB2wA_2lGq6FjgEhQz57Aih6Mefr
 signer_sha256=fb32e3d1aaf9e8e7b99a731e1c264bf0474b5ab1915a549cb9c3d90dfecdc48e
 # Releases
+# 1.0.0 (vc1) 2026-12-30: apk_file_id=1yM4mP8XI79kLnykPrq_6cTaqC8oVPNgf sha256=f353dbfdbcbad96ce8acee0b95e0e5ff16f1a112ec1eded93e5bf9934233251b size=517522
+#   direct: https://drive.usercontent.google.com/download?id=1yM4mP8XI79kLnykPrq_6cTaqC8oVPNgf&export=download&confirm=t

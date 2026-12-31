@@ -12,6 +12,12 @@ phone and copy-paste.
   `.github/workflows/pages.yml` from repo `ctrlaltdelete1244/snooplog`.
 - **Updates**: Uplink (own copy of Daniel's module in `uplink/`), Drive folder "Uplink - Snooplog" (`uplink-ids.txt`).
 
+## Current release
+
+1.0.0 (vc 1), 2026-12-30: `release/Snooplog-1.0.0.apk` (not in git), on Daniel's Drive in "Uplink - Snooplog":
+direct download https://drive.usercontent.google.com/download?id=1yM4mP8XI79kLnykPrq_6cTaqC8oVPNgf&export=download&confirm=t
+(published through Uplink, so the manifest already says 1.0.0). Install steps: `INSTALL.md`.
+
 ## Watch app
 
 | Screen | What it does |

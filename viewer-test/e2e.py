@@ -35,6 +35,7 @@ rpc('snooplog_save_session', {'p_code': CODE, 'p_id': s2, 'p_title': 'Grab 500 \
 rpc('snooplog_put_chunk', {'p_code': CODE, 'p_id': s2, 'p_seq': 0, 'p_body': small})
 print('seeded', FMT, len(chunks), 'chunks')
 
+BASE = os.environ.get('BASE', 'http://127.0.0.1:8771/')   # BASE=https://ctrlaltdelete1244.github.io/snooplog/ tests the live site
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8771', '--bind', '127.0.0.1'], cwd=os.path.join(ROOT, 'viewer'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 shots = os.path.join(HERE, 'shots'); os.makedirs(shots, exist_ok=True)
@@ -59,10 +60,16 @@ try:
             try: resp = urllib.request.urlopen(r, timeout=60); code, body = resp.status, resp.read()
             except urllib.error.HTTPError as e: code, body = e.code, e.read()
             route.fulfill(status=code, headers=dict(CORS, **{'content-type': 'application/json'}), body=body)
+        def relay_get(route, req):   # the live site's own files (GitHub Pages), same reason
+            try:
+                resp = urllib.request.urlopen(urllib.request.Request(req.url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60)
+                route.fulfill(status=resp.status, headers={'content-type': resp.headers.get('content-type', 'text/plain')}, body=resp.read())
+            except urllib.error.HTTPError as e: route.fulfill(status=e.code, body=e.read())
         ctx = b.new_context(viewport={'width': 1280, 'height': 800}, permissions=['clipboard-read', 'clipboard-write'])
         ctx.route('https://ysybxhlsmilfhhdjgtbo.supabase.co/**', relay)
+        if BASE.startswith('https://'): ctx.route('https://ctrlaltdelete1244.github.io/**', relay_get)
         pg = ctx.new_page(); pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errors.append(m.text))
-        pg.goto('http://127.0.0.1:8771/'); pg.wait_for_selector('#codeInput')
+        pg.goto(BASE); pg.wait_for_selector('#codeInput')
         pg.screenshot(path=f'{shots}/01_enter.png')
         pg.fill('#codeInput', 'nope'); pg.click('#codeForm button'); assert 'isn' in pg.inner_text('#codeErr')
         pg.fill('#codeInput', CODE.lower()); pg.click('#codeForm button')
@@ -98,8 +105,9 @@ try:
         # phone layout, opened from the watch QR link
         m = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
         m.route('https://ysybxhlsmilfhhdjgtbo.supabase.co/**', relay)
+        if BASE.startswith('https://'): m.route('https://ctrlaltdelete1244.github.io/**', relay_get)
         mp = m.new_page(); mp.on('pageerror', lambda e: errors.append(str(e)))
-        mp.goto(f'http://127.0.0.1:8771/#code={FMT}'); mp.wait_for_selector('.session')
+        mp.goto(f'{BASE}#code={FMT}'); mp.wait_for_selector('.session')
         assert '#code' not in mp.url, mp.url
         mp.screenshot(path=f'{shots}/06_phone_list.png')
         mp.locator('.session').nth(1).click(); mp.wait_for_function('document.querySelectorAll(".row").length >= 40')
